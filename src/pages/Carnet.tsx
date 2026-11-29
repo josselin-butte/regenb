@@ -13,6 +13,7 @@ import septMarchesPoster from '@/assets/sept-marches-fr.webp.asset.json';
 
 const VIDEOS: Partial<Record<'fr' | 'en', { src: string; poster: string }>> = {
   fr: { src: `https://www.regenb.fr${septMarchesVideo.url}`, poster: `https://www.regenb.fr${septMarchesPoster.url}` },
+  en: { src: '/videos/seven-walks-en.mp4', poster: '/videos/seven-walks-en.webp' },
 };
 
 const Carnet = () => {
