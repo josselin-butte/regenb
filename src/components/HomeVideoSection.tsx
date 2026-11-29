@@ -1,4 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext';
+import VideoBlock from '@/components/VideoBlock';
 
 // Short vertical film with burned-in subtitles, served from the site itself
 // (public/videos). A language without a file simply shows nothing.
@@ -19,20 +20,7 @@ const HomeVideoSection = () => {
           <h2 id="home-video-title" className="mt-4 text-3xl sm:text-4xl">{t('video.title')}</h2>
           <p className="mt-6 text-lg leading-relaxed">{t('video.text')}</p>
         </div>
-        <div className="mx-auto w-full max-w-[340px]">
-          <video
-            className="aspect-[9/16] w-full rounded-2xl bg-primary/10 object-cover shadow-sm"
-            src={video.src}
-            poster={video.poster}
-            controls
-            playsInline
-            preload="none"
-            width={720}
-            height={1280}
-            aria-label={t('video.label')}
-          />
-          <p className="mt-3 text-center text-sm text-muted-foreground">{t('video.caption')}</p>
-        </div>
+        <VideoBlock src={video.src} poster={video.poster} label={t('video.label')} caption={t('video.caption')} />
       </div>
     </section>
   );
