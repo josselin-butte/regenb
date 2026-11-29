@@ -41,8 +41,8 @@ describe('consent-free public site', () => {
   it('serves fonts only from the site itself', () => {
     expect(policy.split('; ')).toContain("font-src 'self'");
   });
-  it('allows audio only from the notebook bucket and the site asset hosting', () => {
-    expect(policy.split('; ')).toContain('media-src https://isxkgzebsoyordijkpnt.supabase.co/storage/v1/object/public/carnet-audio/ https://www.regenb.fr/__l5e/ https://regenb.fr/__l5e/ https://regenb.lovable.app/__l5e/');
+  it('allows audio and video only from the site itself, the notebook bucket and the site asset hosting', () => {
+    expect(policy.split('; ')).toContain("media-src 'self' https://isxkgzebsoyordijkpnt.supabase.co/storage/v1/object/public/carnet-audio/ https://www.regenb.fr/__l5e/ https://regenb.fr/__l5e/ https://regenb.lovable.app/__l5e/");
   });
   it('allows images from the site itself and its asset hosting', () => {
     const imgSrc = policy.split('; ').find((rule) => rule.startsWith('img-src ')) ?? '';

@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import HomeVideoSection from '@/components/HomeVideoSection';
 import DoorsSection from '@/components/DoorsSection';
 import HowItStartsSection from '@/components/HowItStartsSection';
 import AboutSection from '@/components/AboutSection';
@@ -15,6 +16,7 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <HomeVideoSection />
         <DoorsSection />
         <HowItStartsSection />
         <AboutSection />
