@@ -29,9 +29,12 @@ describe('language-specific video selection', () => {
     }));
   });
 
-  it('does not select any video on the English notebook', () => {
+  it('selects only the English Seven walks media on the English notebook', () => {
     renderAt(<Carnet />, '/en/notebook');
-    expect(videoBlock).not.toHaveBeenCalled();
+    expect(videoBlock).toHaveBeenCalledTimes(1);
+    expect(videoBlock.mock.calls[0]?.[0]).toEqual(expect.objectContaining({
+      src: '/videos/seven-walks-en.mp4', poster: '/videos/seven-walks-en.webp',
+    }));
   });
 
   it('keeps the original French homepage media', () => {
