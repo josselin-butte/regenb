@@ -45,8 +45,11 @@ describe('language-specific video selection', () => {
     }));
   });
 
-  it('does not fall back to French media on the English homepage', () => {
+  it('selects only the English media on the English homepage, never the French one', () => {
     renderAt(<HomeVideoSection />, '/en');
-    expect(videoBlock).not.toHaveBeenCalled();
+    expect(videoBlock).toHaveBeenCalledTimes(1);
+    expect(videoBlock.mock.calls[0]?.[0]).toEqual(expect.objectContaining({
+      src: '/videos/regenb-many-doors-en.mp4', poster: '/videos/regenb-many-doors-en.webp',
+    }));
   });
 });
