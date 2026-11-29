@@ -2,15 +2,24 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import VoicesBand from '@/components/VoicesBand';
+import VideoBlock from '@/components/VideoBlock';
 import ElementIcon from '@/components/ElementIcon';
 import StatusChip from '@/components/carnet/StatusChip';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDate, getEntries } from '@/lib/carnet';
 import { getNoteAudio } from '@/lib/carnet-audio';
+import septMarchesVideo from '@/assets/sept-marches-fr.mp4.asset.json';
+import septMarchesPoster from '@/assets/sept-marches-fr.webp.asset.json';
+
+const VIDEOS: Partial<Record<'fr' | 'en', { src: string; poster: string }>> = {
+  fr: { src: `https://www.regenb.fr${septMarchesVideo.url}`, poster: `https://www.regenb.fr${septMarchesPoster.url}` },
+  en: { src: '/videos/seven-walks-en.mp4', poster: '/videos/seven-walks-en.webp' },
+};
 
 const Carnet = () => {
   const { t, language, lp } = useLanguage();
   const entries = getEntries(language);
+  const video = VIDEOS[language];
 
 
   return (
@@ -34,6 +43,15 @@ const Carnet = () => {
               <span className="mt-2 block text-sm text-muted-foreground">{item.description}</span>
             </Link>)}
           </div>
+          {video && (
+            <section aria-labelledby="sept-marches-title" className="mt-10">
+              <h2 id="sept-marches-title" className="text-sm font-medium uppercase tracking-[0.18em] text-accent">{t('carnet.septMarches.title')}</h2>
+              <p className="mt-4">{t('carnet.septMarches.text')}</p>
+              <div className="mt-6">
+                <VideoBlock src={video.src} poster={video.poster} label={t('carnet.septMarches.label')} caption={t('carnet.septMarches.caption')} />
+              </div>
+            </section>
+          )}
           <p className="mt-10 text-sm font-medium uppercase tracking-[0.18em] text-accent">{t('carnet.threads')}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {t('carnet.threadList').split('|').map((tag) => (
