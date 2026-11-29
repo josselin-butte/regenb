@@ -15,7 +15,7 @@ export function privacyPolicy(development = false): string {
     "object-src 'none'",
     "frame-src https://lecontinuo.substack.com/embed",
     "font-src 'self'",
-    "media-src https://isxkgzebsoyordijkpnt.supabase.co/storage/v1/object/public/carnet-audio/ https://www.regenb.fr/__l5e/ https://regenb.fr/__l5e/ https://regenb.lovable.app/__l5e/",
+    "media-src 'self' https://isxkgzebsoyordijkpnt.supabase.co/storage/v1/object/public/carnet-audio/ https://www.regenb.fr/__l5e/ https://regenb.fr/__l5e/ https://regenb.lovable.app/__l5e/",
     "img-src 'self' https://regenb.lovable.app https://www.regenb.fr https://regenb.fr https://www.facebook.com/tr/ data: blob:",
     "connect-src 'self' https://isxkgzebsoyordijkpnt.supabase.co https://www.facebook.com/tr/" + (development ? ' ws://localhost:8080' : ''),
     "base-uri 'self'",

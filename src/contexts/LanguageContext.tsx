@@ -106,6 +106,13 @@ const translations: Translations = {
   'image.josselin': { fr: 'Josselin Butté en montagne, dans les Pyrénées', en: 'Josselin Butté in the mountains, in the Pyrenees' },
   'image.randonnee': { fr: 'Josselin Butté en randonnée en montagne, sac au dos', en: 'Josselin Butté hiking in the mountains, backpack on' },
 
+  // Home video
+  'video.eyebrow': { fr: 'En une minute', en: 'In one minute' },
+  'video.title': { fr: 'Une pratique vivante, plusieurs portes', en: 'One living practice, many doors in' },
+  'video.text': { fr: 'Un matin de première neige, face aux sommets : plusieurs chemins mènent au même endroit. Voici ce que RegenB propose, et une question pour vous.', en: 'A first-snow morning, facing the summits: several paths lead to the same place. Here is what RegenB offers, and one question for you.' },
+  'video.label': { fr: 'Vidéo : Josselin Butté présente RegenB, une pratique vivante et plusieurs portes', en: 'Video: Josselin Butté introduces RegenB, one living practice and many doors in' },
+  'video.caption': { fr: 'Sous-titrée · 1 min 10', en: 'Subtitled · 1 min' },
+
   // Three doors
   'doors.kicker': { fr: 'Par où commencer · 01', en: 'Where to start · 01' },
   'doors.title': { fr: 'Par où voulez-vous commencer ?', en: 'Where would you like to start?' },
