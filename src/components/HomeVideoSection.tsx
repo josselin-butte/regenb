@@ -5,6 +5,7 @@ import VideoBlock from '@/components/VideoBlock';
 // (public/videos). A language without a file simply shows nothing.
 const VIDEOS: Partial<Record<'fr' | 'en', { src: string; poster: string }>> = {
   fr: { src: '/videos/regenb-plusieurs-portes-fr.mp4', poster: '/videos/regenb-plusieurs-portes-fr.webp' },
+  en: { src: '/videos/regenb-many-doors-en.mp4', poster: '/videos/regenb-many-doors-en.webp' },
 };
 
 const HomeVideoSection = () => {
