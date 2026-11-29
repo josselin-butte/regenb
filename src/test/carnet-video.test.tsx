@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import Carnet from '@/pages/Carnet';
 import HomeVideoSection from '@/components/HomeVideoSection';
+import septMarchesVideo from '@/assets/sept-marches-fr.mp4.asset.json';
+import septMarchesPoster from '@/assets/sept-marches-fr.webp.asset.json';
 
 const { videoBlock } = vi.hoisted(() => ({ videoBlock: vi.fn((_props: { src: string; poster: string; label: string; caption: string }) => null) }));
 vi.mock('@/components/VideoBlock', () => ({ default: videoBlock }));
@@ -23,7 +25,7 @@ describe('language-specific video selection', () => {
     renderAt(<Carnet />, '/carnet');
     expect(videoBlock).toHaveBeenCalledTimes(1);
     expect(videoBlock.mock.calls[0]?.[0]).toEqual(expect.objectContaining({
-      src: '/videos/sept-marches-fr.mp4', poster: '/videos/sept-marches-fr.webp',
+      src: `https://www.regenb.fr${septMarchesVideo.url}`, poster: `https://www.regenb.fr${septMarchesPoster.url}`,
     }));
   });
 

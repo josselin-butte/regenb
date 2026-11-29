@@ -8,9 +8,11 @@ import StatusChip from '@/components/carnet/StatusChip';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatDate, getEntries } from '@/lib/carnet';
 import { getNoteAudio } from '@/lib/carnet-audio';
+import septMarchesVideo from '@/assets/sept-marches-fr.mp4.asset.json';
+import septMarchesPoster from '@/assets/sept-marches-fr.webp.asset.json';
 
 const VIDEOS: Partial<Record<'fr' | 'en', { src: string; poster: string }>> = {
-  fr: { src: '/videos/sept-marches-fr.mp4', poster: '/videos/sept-marches-fr.webp' },
+  fr: { src: `https://www.regenb.fr${septMarchesVideo.url}`, poster: `https://www.regenb.fr${septMarchesPoster.url}` },
 };
 
 const Carnet = () => {
